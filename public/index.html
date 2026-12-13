@@ -223,7 +223,6 @@ async function showCaisse() {
       <div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           <button class="btn small ghost" id="cJour">Ventes du jour</button>
-          <button class="btn small ghost" id="cRetour">Retour / échange</button>
           ${S.role === "admin" && S.token ? `<button class="btn small ghost" id="cSortie">Sortie d'espèces</button>` : ""}
           <button class="btn small" id="cZ">Clôture / Ticket Z</button>
           <button class="btn small osb" id="cEtiq">Étiquettes</button>
@@ -250,7 +249,7 @@ async function showCaisse() {
         <button class="btn osb" data-pay="Espèces">Espèces</button>
         <button class="btn ghost" data-pay="Mixte">Carte + espèces</button>
       </div>
-      <button class="btn ghost" id="cBon" style="width:100%;margin-top:8px">Payer avec un bon d'achat, un avoir ou une carte cadeau</button>
+      <button class="btn ghost" id="cBon" style="width:100%;margin-top:8px">Payer avec une carte cadeau</button>
       <div class="row" style="margin-top:10px">
         <button class="btn ghost small" id="cAtt">Mettre en attente</button>
         <button class="btn ghost small" id="cAttList">Tickets en attente</button>
@@ -270,7 +269,6 @@ async function showCaisse() {
   $("#cRemT").onclick = () => saisirRemise("Remise sur tout le ticket", REM_TICKET, (r) => { REM_TICKET = r; renderCart(); });
   $("#cSac").onclick = () => { const p = PRODS.find((x) => x.ref === "SAC"); if (p) addToCart(p); $("#scan").focus(); };
   $("#cAttList").onclick = listeAttente;
-  $("#cRetour").onclick = retourClient;
   $("#cBon").onclick = saisirBon;
   $("#cCadeau").onclick = () => {
     const m = prompt("Montant de la carte cadeau (€) :", "20"); if (!m) return;
@@ -375,7 +373,7 @@ function renderCart() {
   if ($("#bonX")) $("#bonX").onclick = () => { BON = null; renderCart(); };
 }
 async function saisirBon() {
-  const code = prompt("Code du bon d'achat, de l'avoir ou de la carte cadeau (scanner ou taper) :"); if (!code) return;
+  const code = prompt("Code de la carte cadeau (scanner ou taper) :"); if (!code) return;
   try {
     const b = await api("/caisse/bon/" + encodeURIComponent(code.trim().toUpperCase()));
     if (b.expire < ymd(new Date())) return alert("Ce bon a expiré le " + fd(b.expire));

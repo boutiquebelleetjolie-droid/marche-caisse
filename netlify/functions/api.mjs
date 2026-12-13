@@ -641,6 +641,7 @@ export default async (req) => {
         return json(v);
       }
       if (path === "/caisse/retour" && m === "POST") {
+        return err("Pas de retour ni d'échange en boutique : le client est orienté vers le créateur (contrat, article 11).");
         const gerantR = auth(req)?.role === "admin";
         const motif = String(body.motif || "").trim(), par = String(body.par || "").trim();
         if (!gerantR && (!motif || !par)) return err("Motif et nom obligatoires pour un retour");
