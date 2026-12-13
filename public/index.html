@@ -780,7 +780,7 @@ async function planningView(cible, modeCaisse = false) {
         <button class="btn small ghost" id="plPrev" style="flex:0 0 auto">◀</button>
         <h2 style="margin:0;text-align:center">Permanences – ${new Date(y, m - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</h2>
         <button class="btn small ghost" id="plNext" style="flex:0 0 auto">▶</button></div>
-      <p class="muted">Mardi au samedi, 10h – 19h · matin 10h – 14h30 · après-midi 14h30 – 19h · 2 personnes le samedi après-midi. À faire chaque mois : 1 journée ou 2 demi-journées (stand 1 m), 2 journées ou 4 demi-journées (stand 2 m). ${moi ? "Appuyez sur « Je prends » pour réserver un créneau." : "Tapez vos initiales dans une place libre pour la prendre."}</p>
+      <p class="muted">Mardi au samedi, 10h – 19h · matin 10h – 14h30 · après-midi 14h30 – 19h · 2 personnes les mercredi, vendredi et samedi après-midi. À faire chaque mois : 1 journée ou 2 demi-journées (stand 1 m), 2 journées ou 4 demi-journées (stand 2 m). ${moi ? "Appuyez sur « Je prends » pour réserver un créneau." : "Tapez vos initiales dans une place libre pour la prendre."}</p>
       <div id="plmsg"></div>
       <table class="plan"><tr><th>Jour</th><th>Matin</th><th>Après-midi</th></tr>
       ${jours.map((j) => `<tr style="${j.date === auj ? "background:#f3ede2" : ""}"><td><b>${new Date(j.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" })}</b></td>

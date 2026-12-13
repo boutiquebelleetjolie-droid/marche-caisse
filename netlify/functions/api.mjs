@@ -251,13 +251,13 @@ function cumulModes(ventes) {
 }
 
 // ---- Planning des permanences ----
-// Mardi à samedi, 10h-19h. Demi-journées : matin 10h-14h30, après-midi 14h30-19h. 2 personnes le samedi après-midi, 1 sinon.
+// Mardi à samedi, 10h-19h. Demi-journées : matin 10h-14h30, après-midi 14h30-19h. 2 personnes les mercredi, vendredi et samedi après-midi, 1 sinon.
 function creneauxDuJour(ymd) {
   const j = new Date(ymd + "T12:00:00Z").getUTCDay(); // 0 dim, 1 lun
   if (j === 0 || j === 1) return [];
   return [
     { id: "matin", libelle: "Matin 10h – 14h30", places: 1 },
-    { id: "aprem", libelle: "Après-midi 14h30 – 19h", places: j === 6 ? 2 : 1 },
+    { id: "aprem", libelle: "Après-midi 14h30 – 19h", places: j === 3 || j === 5 || j === 6 ? 2 : 1 },
   ];
 }
 async function planningMois(mois) {
