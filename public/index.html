@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caisse – Marché des Artisans et Producteurs</title>
+<title>Caisse – La Halle des Créateurs</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#2d2a26">
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -101,7 +101,7 @@
 </head>
 <body>
 <header>
-  <h1 id="titre">Marché des Artisans et Producteurs</h1>
+  <h1 id="titre">La Halle des Créateurs</h1>
   <div class="who"><span id="who"></span> <button class="btn small ghost hidden" id="btnLogout">Se déconnecter</button></div>
 </header>
 <nav id="nav" class="hidden"></nav>
@@ -780,7 +780,7 @@ async function planningView(cible, modeCaisse = false) {
         <button class="btn small ghost" id="plPrev" style="flex:0 0 auto">◀</button>
         <h2 style="margin:0;text-align:center">Permanences – ${new Date(y, m - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</h2>
         <button class="btn small ghost" id="plNext" style="flex:0 0 auto">▶</button></div>
-      <p class="muted">Mardi au samedi · matin 10h – 14h · après-midi 14h – 18h30 (19h le samedi) · 2 personnes le mardi et le samedi, 1 les autres jours. ${moi ? "Appuyez sur « Je prends » pour réserver un créneau." : "Tapez vos initiales dans une place libre pour la prendre."}</p>
+      <p class="muted">Mardi au samedi, 10h – 19h · matin 10h – 14h30 · après-midi 14h30 – 19h · 2 personnes le samedi après-midi. À faire chaque mois : 1 journée ou 2 demi-journées (stand 1 m), 2 journées ou 4 demi-journées (stand 2 m). ${moi ? "Appuyez sur « Je prends » pour réserver un créneau." : "Tapez vos initiales dans une place libre pour la prendre."}</p>
       <div id="plmsg"></div>
       <table class="plan"><tr><th>Jour</th><th>Matin</th><th>Après-midi</th></tr>
       ${jours.map((j) => `<tr style="${j.date === auj ? "background:#f3ede2" : ""}"><td><b>${new Date(j.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" })}</b></td>
@@ -792,7 +792,7 @@ async function planningView(cible, modeCaisse = false) {
             ? (c.inscrits.some((x) => x.initiales === moi) ? "" : `<button class="btn small" data-prendre="${j.date}|${c.id}">Je prends</button>`)
             : `<input data-ini="${j.date}|${c.id}" placeholder="Initiales" maxlength="4" style="width:90px;padding:4px 8px;text-transform:uppercase">`).join("") : ""}
         </div></td>`).join("")}</tr>`).join("")}</table></div>
-      <div class="card"><h2>Permanences à assurer ce mois-ci</h2><p class="muted">1 permanence par mois pour un stand de 1 m, 2 pour un stand de 2 m (formule avec participation à l'accueil).</p>
+      <div class="card"><h2>Permanences à assurer ce mois-ci</h2><p class="muted">Par mois : 1 journée ou 2 demi-journées pour un stand de 1 m, 2 journées ou 4 demi-journées pour un stand de 2 m (formule avec participation à l'accueil). Compté en demi-journées.</p>
         <table><tr><th>Artisan</th><th>Stand</th><th class="num">Prises</th><th class="num">À assurer</th><th></th></tr>${besoins.filter((b) => b.requis || b.pris).filter((b) => admin || !moi || b.initiales === moi || true).map((b) => `<tr><td><b>${esc(b.initiales)}</b> ${esc(b.nom)}</td><td>${esc(b.stand || "")}</td><td class="num">${b.pris}</td><td class="num">${b.requis}</td>
           <td>${b.pris >= b.requis ? '<span class="tag">complet</span>' : `<span class="tag off">${b.requis - b.pris} à prendre</span>`}</td></tr>`).join("") || "<tr><td class='muted'>Aucun artisan.</td></tr>"}</table>
       ${admin ? `<p class="muted">« Non venu » fait passer l'artisan à la formule sans participation à l'accueil (loyer + supplément) à partir du mois suivant, comme prévu au contrat.</p>` : ""}</div>`;

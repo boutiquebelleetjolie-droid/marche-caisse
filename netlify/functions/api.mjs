@@ -72,7 +72,7 @@ async function listJSON(prefix) {
 
 async function getSettings() {
   return {
-    nomBoutique: "Le Marché des Artisans et Producteurs",
+    nomBoutique: "La Halle des Créateurs",
     commission: 20,
     adresse: "",
     fondReserve: 8000,
@@ -251,14 +251,13 @@ function cumulModes(ventes) {
 }
 
 // ---- Planning des permanences ----
-// Mardi à samedi. Matin 10h-14h, après-midi 14h-18h30 (19h le samedi). 2 personnes le mardi et le samedi, 1 les autres jours.
+// Mardi à samedi, 10h-19h. Demi-journées : matin 10h-14h30, après-midi 14h30-19h. 2 personnes le samedi après-midi, 1 sinon.
 function creneauxDuJour(ymd) {
   const j = new Date(ymd + "T12:00:00Z").getUTCDay(); // 0 dim, 1 lun
   if (j === 0 || j === 1) return [];
-  const places = j === 2 || j === 6 ? 2 : 1;
   return [
-    { id: "matin", libelle: "Matin 10h – 14h", places },
-    { id: "aprem", libelle: j === 6 ? "Après-midi 14h – 19h" : "Après-midi 14h – 18h30", places },
+    { id: "matin", libelle: "Matin 10h – 14h30", places: 1 },
+    { id: "aprem", libelle: "Après-midi 14h30 – 19h", places: j === 6 ? 2 : 1 },
   ];
 }
 async function planningMois(mois) {
@@ -274,8 +273,8 @@ async function planningMois(mois) {
   }
   return jours;
 }
-// Nombre de permanences à assurer dans le mois : 1 pour un stand de 1 m, 2 pour un stand de 2 m, 0 en formule sans accueil
-const permanencesRequises = (a, mois) => (a.formule === "sans accueil" && (!a.formuleDepuis || `${mois}-01` >= a.formuleDepuis) ? 0 : a.stand === "2 m" ? 2 : 1);
+// Demi-journées à assurer dans le mois : 2 (1 journée) pour un stand de 1 m, 4 (2 journées) pour un stand de 2 m, 0 en formule sans accueil
+const permanencesRequises = (a, mois) => (a.formule === "sans accueil" && (!a.formuleDepuis || `${mois}-01` >= a.formuleDepuis) ? 0 : a.stand === "2 m" ? 4 : 2);
 async function besoinsPlanning(mois) {
   const [arts, ins] = await Promise.all([listJSON("artisans/"), listJSON(`planning/${mois}`)]);
   return arts.filter((a) => a.actif).map((a) => ({ initiales: a.initiales, nom: a.nom, stand: a.stand, requis: permanencesRequises(a, mois), pris: ins.filter((x) => x.artisanId === a.id).length }))
